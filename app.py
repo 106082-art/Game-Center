@@ -9,7 +9,7 @@ from contextlib import contextmanager
 
 import psycopg
 from psycopg.rows import dict_row
-from flask import Flask, render_template, request, jsonify, session
+from flask import Flask, render_template, request, jsonify, redirect, session
 from bldl_data import AVAILABLE_LETTERS, QUESTION_BANK
 
 app = Flask(__name__)
@@ -383,7 +383,10 @@ def get_checkers_leaderboard():
 
 @app.route("/")
 def index():
-    return render_template("home.html")
+    return render_template(
+        "home.html",
+        bldl_unlocked=bool(session.get("bldl_unlocked")),
+    )
 
 
 @app.route("/guess")
@@ -398,9 +401,12 @@ def checkers_game():
 
 @app.route("/bldl")
 def bldl_game():
+    if not session.get("bldl_unlocked"):
+        return redirect("/")
+
     return render_template(
         "bldl.html",
-        unlocked=bool(session.get("bldl_unlocked")),
+        unlocked=True,
     )
 
 

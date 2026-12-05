@@ -21,16 +21,21 @@ class BldlAccessTests(unittest.TestCase):
         home = self.client.get("/")
         self.assertEqual(home.status_code, 200)
         self.assertIn('href="/bldl"', home.get_data(as_text=True))
+        self.assertIn('id="bldl-unlock-dialog"', home.get_data(as_text=True))
+        self.assertIn('data-bldl-unlocked="false"', home.get_data(as_text=True))
         self.assertIn('href="/guess"', home.get_data(as_text=True))
         self.assertIn('href="/checkers"', home.get_data(as_text=True))
 
         locked_page = self.client.get("/bldl")
-        self.assertEqual(locked_page.status_code, 200)
-        self.assertIn('data-unlocked="false"', locked_page.get_data(as_text=True))
+        self.assertEqual(locked_page.status_code, 302)
+        self.assertEqual(locked_page.headers["Location"], "/")
 
         with self.client.session_transaction() as session:
             session["bldl_unlocked"] = True
+        unlocked_home = self.client.get("/")
+        self.assertIn('data-bldl-unlocked="true"', unlocked_home.get_data(as_text=True))
         unlocked_page = self.client.get("/bldl")
+        self.assertEqual(unlocked_page.status_code, 200)
         self.assertIn('data-unlocked="true"', unlocked_page.get_data(as_text=True))
 
     def test_missing_password_configuration_fails_closed(self):

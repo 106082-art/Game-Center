@@ -124,10 +124,74 @@
     .game-en { color: #9fb1c9; font-size: .72rem; letter-spacing: .15em; }
     .open-label { margin-top: 15px; color: #a9c4ff; font-size: .84rem; font-weight: 650; }
     footer { margin-top: 28px; text-align: center; color: #71839d; font-size: .75rem; }
+    .bldl-dialog {
+      width: min(440px, calc(100% - 28px));
+      padding: 0;
+      color: #e8eef8;
+      border: 1px solid rgba(190,210,240,.22);
+      border-radius: 20px;
+      background: linear-gradient(145deg, #20314b, #17263d);
+      box-shadow: 0 28px 80px rgba(0,0,0,.5);
+    }
+    .bldl-dialog::backdrop {
+      background: rgba(5, 11, 21, .76);
+      backdrop-filter: blur(5px);
+    }
+    .dialog-content { position: relative; padding: 30px; }
+    .dialog-close {
+      position: absolute;
+      top: 13px;
+      right: 13px;
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(190,210,240,.18);
+      border-radius: 50%;
+      color: #bdcce0;
+      background: rgba(255,255,255,.04);
+      font-size: 1.25rem;
+      cursor: pointer;
+    }
+    .dialog-eyebrow {
+      margin: 0 0 8px;
+      color: #f2ce68;
+      font: 500 .68rem/1.4 monospace;
+      letter-spacing: .16em;
+    }
+    .dialog-content h2 { margin: 0; font-size: 1.55rem; }
+    .dialog-copy { margin: 9px 0 22px; color: #aebbd0; font-size: .9rem; line-height: 1.6; }
+    .dialog-content label { display: block; margin-bottom: 8px; font-size: .85rem; font-weight: 700; }
+    .dialog-input {
+      width: 100%;
+      min-height: 48px;
+      padding: 0 14px;
+      color: #e8eef8;
+      border: 1px solid rgba(190,210,240,.22);
+      border-radius: 10px;
+      background: #111e31;
+      font: inherit;
+    }
+    .dialog-input:focus-visible, .dialog-close:focus-visible, .dialog-submit:focus-visible {
+      outline: 3px solid #f2ce68;
+      outline-offset: 3px;
+    }
+    .dialog-message { min-height: 1.5em; margin: 8px 0 12px; color: #aebbd0; font-size: .82rem; }
+    .dialog-message.is-error { color: #ff9999; }
+    .dialog-submit {
+      width: 100%;
+      min-height: 48px;
+      border: 0;
+      border-radius: 10px;
+      color: #172338;
+      background: #f2ce68;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .dialog-submit:disabled { opacity: .65; cursor: wait; }
     @media (max-width: 560px) {
       .games { grid-template-columns: 1fr; }
       .game-card { min-height: 235px; }
       .art { min-height: 115px; }
+      .dialog-content { padding: 28px 22px 22px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
@@ -135,7 +199,7 @@
   </style>
 </head>
 <body>
-  <main class="shell">
+  <main class="shell" data-bldl-unlocked="{{ 'true' if bldl_unlocked else 'false' }}">
     <header>
       <p class="eyebrow">WELCOME TO</p>
       <h1>GAME CENTER</h1>
@@ -163,16 +227,32 @@
         <div class="game-en">CHECKERS</div>
         <div class="open-label">立即開始　→</div>
       </a>
-      <a class="game-card" href="/bldl">
+      <a class="game-card" id="bldl-entry" href="/bldl"
+        aria-haspopup="dialog" aria-controls="bldl-unlock-dialog">
         <div class="art" aria-hidden="true">
           <div class="abbreviation-art"><span>B</span><span>L</span><span>D</span><span>L</span></div>
         </div>
         <div class="game-title">BLDL 縮寫問答</div>
         <div class="game-en">ABBREVIATION QUIZ</div>
-        <div class="open-label">密碼解鎖後開始　→</div>
+        <div class="open-label">輸入密碼後開始　→</div>
       </a>
     </section>
     <footer>ONE WEBSITE · MULTIPLE GAMES</footer>
   </main>
+  <dialog class="bldl-dialog" id="bldl-unlock-dialog" aria-labelledby="bldl-dialog-title">
+    <form class="dialog-content" id="bldl-unlock-form" autocomplete="off" novalidate>
+      <button class="dialog-close" id="bldl-dialog-close" type="button" aria-label="關閉密碼視窗">×</button>
+      <p class="dialog-eyebrow">BLDL / PRIVATE QUESTION BANK</p>
+      <h2 id="bldl-dialog-title">輸入密碼開始練習</h2>
+      <p class="dialog-copy">密碼驗證成功後，將直接進入 BLDL 縮寫問答。</p>
+      <label for="bldl-password">通行密碼</label>
+      <input class="dialog-input" id="bldl-password" name="password" type="password"
+        autocomplete="off" required aria-describedby="bldl-password-message"
+        placeholder="輸入通行密碼">
+      <p class="dialog-message" id="bldl-password-message" role="status" aria-live="polite"></p>
+      <button class="dialog-submit" id="bldl-unlock-submit" type="submit">驗證並開始</button>
+    </form>
+  </dialog>
+  <script src="{{ url_for('static', filename='home.js') }}" defer></script>
 </body>
 </html>
