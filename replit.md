@@ -26,6 +26,15 @@ configure the appropriate variable with the Neon PostgreSQL connection string.
 If neither is available, the game still starts, but leaderboard requests return
 HTTP 503.
 
+## BLDL abbreviation quiz
+
+- `/bldl` — password-gated abbreviation practice
+- `BLDL_ACCESS_PASSWORD` — configure this as a Replit Secret; the server fails
+  closed and does not return the question bank until the secret is configured
+  and the current session is unlocked.
+- The BLDL unlock state uses its own session key and does not replace the shared
+  player ID used by the other games.
+
 ## Stack
 
 - Python 3.12

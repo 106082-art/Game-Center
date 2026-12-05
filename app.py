@@ -1,4 +1,5 @@
 import hashlib
+import hmac
 import math
 import os
 import random
@@ -9,6 +10,7 @@ from contextlib import contextmanager
 import psycopg
 from psycopg.rows import dict_row
 from flask import Flask, render_template, request, jsonify, session
+from bldl_data import AVAILABLE_LETTERS, QUESTION_BANK
 
 app = Flask(__name__)
 
@@ -392,6 +394,14 @@ def guess_game():
 @app.route("/checkers")
 def checkers_game():
     return render_template("checkers.html")
+
+
+@app.route("/bldl")
+def bldl_game():
+    return render_template(
+        "bldl.html",
+        unlocked=bool(session.get("bldl_unlocked")),
+    )
 
 
 @app.route("/favicon.ico")
@@ -936,6 +946,48 @@ def submit_checkers_score():
     except Exception:
         app.logger.exception("Could not save checkers score")
         return jsonify({"error": "Could not save checkers score right now"}), 503
+
+
+@app.route("/api/bldl/unlock", methods=["POST"])
+def bldl_unlock():
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify({"error": "Request body must be a JSON object"}), 400
+
+    supplied_password = data.get("password")
+    if not isinstance(supplied_password, str):
+        return jsonify({"error": "請輸入密碼。"}), 400
+
+    expected_password = os.environ.get("BLDL_ACCESS_PASSWORD")
+    if not expected_password:
+        app.logger.error("BLDL_ACCESS_PASSWORD is not configured")
+        return jsonify({"error": "BLDL 密碼尚未完成安全設定。"}), 503
+
+    if not hmac.compare_digest(supplied_password, expected_password):
+        session.pop("bldl_unlocked", None)
+        return jsonify({"error": "密碼錯誤，請再試一次。"}), 401
+
+    session["bldl_unlocked"] = True
+    return jsonify({"ok": True})
+
+
+@app.route("/api/bldl/questions", methods=["GET"])
+def bldl_questions():
+    if not session.get("bldl_unlocked"):
+        return jsonify({"error": "請先輸入密碼。"}), 401
+
+    return jsonify(
+        {
+            "questions": QUESTION_BANK,
+            "available_letters": AVAILABLE_LETTERS,
+        }
+    )
+
+
+@app.route("/api/bldl/lock", methods=["POST"])
+def bldl_lock():
+    session.pop("bldl_unlocked", None)
+    return jsonify({"ok": True})
 
 
 if __name__ == "__main__":

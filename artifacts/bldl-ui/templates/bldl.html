@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a29">
+  <title>BLDL 縮寫練習｜GAME CENTER</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='bldl.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="回到 GAME CENTER">
+      <span class="brand-mark" aria-hidden="true">GC</span>
+      <span class="brand-name">GAME CENTER<small>eric10074</small></span>
+    </a>
+    <a class="header-link" href="/"><span aria-hidden="true">←</span> 回到遊戲選單</a>
+  </header>
+
+  <main class="page-shell">
+    <section class="page-heading" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">詞彙練習 / BLDL</p>
+        <h1 id="page-title">縮寫 <span>解碼練習</span></h1>
+        <p class="page-description">看見英文字母，想起它代表的意思。用短回合整理記憶，錯題會留在最後方便複習。</p>
+      </div>
+      <div class="chapter-stamp" aria-label="遊戲中心縮寫練習">GAME CENTER / 03</div>
+    </section>
+
+    <section class="lock-wrap" id="lock-view" aria-labelledby="lock-title">
+      <div class="view-card lock-card">
+        <div class="lock-emblem" aria-hidden="true">BLDL</div>
+        <p class="eyebrow">PRIVATE QUESTION BANK</p>
+        <h2 id="lock-title">先解鎖題庫，再開始練習。</h2>
+        <p class="lock-copy">輸入通行密碼以載入目前可用的縮寫與解釋。題目會在解鎖成功後才向題庫讀取。</p>
+        <form id="unlock-form" novalidate>
+          <div class="field">
+            <label for="unlock-password">通行密碼</label>
+            <input class="text-input" id="unlock-password" name="password" type="password"
+              autocomplete="current-password" required aria-describedby="unlock-message"
+              placeholder="輸入通行密碼">
+          </div>
+          <p class="feedback" id="unlock-message" role="status" aria-live="polite"></p>
+          <button class="action-button primary" id="unlock-button" type="submit">
+            <span class="button-icon" aria-hidden="true">↗</span>解鎖題庫
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <section class="lock-wrap" id="loading-view" hidden aria-live="polite" aria-busy="true">
+      <div class="view-card lock-card">
+        <div class="lock-emblem" aria-hidden="true">BLDL</div>
+        <p class="eyebrow">LOADING QUESTION BANK</p>
+        <h2>正在整理題庫。</h2>
+        <p class="lock-copy">題目載入完成後，就能選擇練習方式。</p>
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill" style="width:62%"></div></div>
+      </div>
+    </section>
+
+    <section class="lock-wrap" id="load-error-view" hidden aria-labelledby="load-error-title">
+      <div class="view-card lock-card">
+        <div class="lock-emblem" aria-hidden="true">BLDL</div>
+        <p class="eyebrow">QUESTION BANK</p>
+        <h2 id="load-error-title">題庫暫時無法載入。</h2>
+        <p class="lock-copy" id="load-error-copy">請確認連線後再試一次。</p>
+        <div class="setup-actions" style="justify-content:center">
+          <button class="action-button primary" id="retry-load" type="button">重新載入</button>
+          <button class="action-button secondary" id="return-to-lock" type="button">返回解鎖畫面</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="setup-layout" id="setup-view" hidden aria-labelledby="setup-title">
+      <div class="view-card setup-main">
+        <p class="section-kicker">ROUND SETTINGS / 01</p>
+        <h2 id="setup-title">這回合想怎麼練？</h2>
+        <p class="setup-lead">全題庫適合快速抽考；指定字母則專注整理同一組縮寫。</p>
+
+        <div class="mode-choice" role="group" aria-label="選擇練習模式">
+          <button class="mode-button" id="mode-all" type="button" aria-pressed="true">
+            <span class="mode-title">全部字母</span>
+            <span class="mode-detail">從目前完整題庫隨機抽題</span>
+          </button>
+          <button class="mode-button" id="mode-letter" type="button" aria-pressed="false">
+            <span class="mode-title">指定字母</span>
+            <span class="mode-detail">鎖定一組字母集中複習</span>
+          </button>
+        </div>
+
+        <div class="setup-fields">
+          <div class="field setup-field" id="letter-field" hidden>
+            <label for="letter-select">練習字母</label>
+            <select class="select-input" id="letter-select" aria-label="選擇練習字母"></select>
+          </div>
+          <div class="field setup-field">
+            <label for="question-count">題數</label>
+            <input class="text-input" id="question-count" type="number" min="1" max="9999" step="1" value="5" inputmode="numeric">
+            <p class="field-help" id="count-help">輸入正整數。全部字母模式會以隨機抽題完成回合。</p>
+          </div>
+        </div>
+        <p class="feedback" id="setup-message" role="status" aria-live="polite"></p>
+        <div class="setup-actions">
+          <button class="action-button primary" id="start-round" type="button">
+            <span class="button-icon" aria-hidden="true">→</span>開始練習
+          </button>
+        </div>
+      </div>
+
+      <aside class="view-card setup-aside" aria-label="練習方式說明">
+        <div>
+          <p class="section-kicker">A SMALL STUDY LOOP</p>
+          <div class="aside-mark" aria-hidden="true"><span>A</span><span>?</span><span>Z</span></div>
+          <p class="aside-note">答案需與題庫意思完全一致。送出前會自動去除前後空白，大小寫以外的內容照原樣比對。</p>
+        </div>
+        <div class="aside-meta"><span>SHORT SESSION</span><span>REVIEW AT THE END</span></div>
+      </aside>
+    </section>
+
+    <section class="quiz-layout" id="quiz-view" hidden aria-label="縮寫作答區">
+      <div class="view-card question-panel">
+        <div class="quiz-topline">
+          <p class="section-kicker" style="margin:0">ABBREVIATION / MEANING</p>
+          <span class="progress-label" id="question-progress" aria-live="polite">第 1 題 / 5</span>
+        </div>
+        <div class="progress-track" role="progressbar" id="quiz-progress" aria-label="答題進度" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
+          <div class="progress-fill" id="quiz-progress-fill"></div>
+        </div>
+        <p class="question-caption">這個縮寫代表什麼意思？</p>
+        <h2 class="question-abbr" id="question-abbr">AB</h2>
+        <p class="question-prompt">請輸入題庫中的繁體中文意思。</p>
+        <form class="answer-form" id="answer-form" novalidate>
+          <div class="field answer-field">
+            <label for="answer-input">你的答案</label>
+            <input class="text-input answer-input" id="answer-input" type="text" autocomplete="off"
+              aria-describedby="quiz-feedback" placeholder="輸入繁體中文意思">
+          </div>
+          <button class="action-button primary" id="answer-submit" type="submit">送出答案</button>
+        </form>
+        <p class="quiz-feedback is-neutral" id="quiz-feedback" role="status" aria-live="polite">輸入答案後送出，前後空白會自動略過。</p>
+      </div>
+
+      <aside class="view-card quiz-aside" aria-label="本回合統計">
+        <div class="mini-stat">
+          <p class="mini-stat-label">本回合題數</p>
+          <p class="mini-stat-value" id="round-total">05</p>
+          <p class="mini-stat-copy">依所選模式取題</p>
+        </div>
+        <div class="mini-stat">
+          <p class="mini-stat-label">答對</p>
+          <p class="mini-stat-value" id="round-correct">00</p>
+          <p class="mini-stat-copy">完成一題後更新</p>
+        </div>
+        <div class="mini-stat">
+          <p class="mini-stat-label">練習範圍</p>
+          <p class="mini-stat-value" id="round-mode">ALL</p>
+          <p class="mini-stat-copy" id="round-mode-copy">全部字母</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="end-wrap" id="results-view" hidden aria-labelledby="results-title">
+      <div class="view-card end-card">
+        <div class="end-heading">
+          <p class="eyebrow">ROUND COMPLETE</p>
+          <h2 id="results-title">練習完成，回頭看一眼。</h2>
+          <p class="end-copy">成績已整理好。把錯題再念一次，讓下一回合更穩。</p>
+        </div>
+        <div class="result-score" aria-label="本回合成績">
+          <div class="result-stat"><span class="result-value" id="result-total">0</span><span class="result-label">總題數</span></div>
+          <span class="result-divider" aria-hidden="true"></span>
+          <div class="result-stat"><span class="result-value" id="result-correct">0</span><span class="result-label">答對</span></div>
+          <span class="result-divider" aria-hidden="true"></span>
+          <div class="result-stat"><span class="result-value" id="result-percent">0.0%</span><span class="result-label">正確率</span></div>
+        </div>
+        <div class="review-heading">
+          <h3>錯題複習</h3>
+          <span id="review-count">0 題</span>
+        </div>
+        <div class="review-list" id="review-list" aria-live="polite"></div>
+        <div class="end-actions">
+          <button class="action-button primary" id="again-button" type="button">
+            <span class="button-icon" aria-hidden="true">↻</span>再練一次
+          </button>
+          <button class="action-button secondary" id="results-setup-button" type="button">回到練習設定</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><span>GAME CENTER / BLDL</span><span>縮寫練習・一題一題記牢</span></footer>
+  <script src="{{ url_for('static', filename='bldl.js') }}" defer></script>
+</body>
+</html>

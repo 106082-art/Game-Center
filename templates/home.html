@@ -43,7 +43,7 @@
     }
     .games {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 18px;
     }
     .game-card {
@@ -87,6 +87,18 @@
       text-shadow: 0 5px 24px rgba(59,130,246,.4);
     }
     .number-art span:nth-child(2) { color: #a78bfa; transform: translateY(-12px); }
+    .abbreviation-art {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: #dbeafe;
+      font-size: clamp(1.8rem, 5vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-shadow: 0 5px 24px rgba(59,130,246,.4);
+    }
+    .abbreviation-art span:nth-child(2),
+    .abbreviation-art span:nth-child(4) { color: #a78bfa; }
     .mini-board {
       display: grid;
       grid-template-columns: repeat(4, 31px);
@@ -150,6 +162,14 @@
         <div class="game-title">跳棋</div>
         <div class="game-en">CHECKERS</div>
         <div class="open-label">立即開始　→</div>
+      </a>
+      <a class="game-card" href="/bldl">
+        <div class="art" aria-hidden="true">
+          <div class="abbreviation-art"><span>B</span><span>L</span><span>D</span><span>L</span></div>
+        </div>
+        <div class="game-title">BLDL 縮寫問答</div>
+        <div class="game-en">ABBREVIATION QUIZ</div>
+        <div class="open-label">密碼解鎖後開始　→</div>
       </a>
     </section>
     <footer>ONE WEBSITE · MULTIPLE GAMES</footer>
