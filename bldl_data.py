@@ -162,7 +162,7 @@ QUESTION_BANK = (
     {"abbr": "IW", "answer": "冰水"},
     {"abbr": "IX", "answer": "九"},
     {"abbr": "KA", "answer": "空手道"},
-    {"abbr": "KB", "answer": "鍵盤"},
+    {"abbr": "KB", "answer": "擊退"},
     {"abbr": "KD", "answer": "杜蘭特"},
     {"abbr": "KE", "answer": "鑰匙"},
     {"abbr": "KF", "answer": "肯德基"},
