@@ -181,6 +181,26 @@ QUESTION_BANK = (
     {"abbr": "KV", "answer": "千伏"},
     {"abbr": "KW", "answer": "千瓦"},
     {"abbr": "KX", "answer": "越野摩托車"},
+    {"abbr": "LA", "answer": "晚點"},
+    {"abbr": "LB", "answer": "勒布朗"},
+    {"abbr": "LD", "answer": "領導人"},
+    {"abbr": "LE", "answer": "腿"},
+    {"abbr": "LF", "answer": "左邊"},
+    {"abbr": "LG", "answer": "LG 電子"},
+    {"abbr": "LH", "answer": "大笑"},
+    {"abbr": "LI", "answer": "說謊"},
+    {"abbr": "LK", "answer": "幸運"},
+    {"abbr": "LN", "answer": "獅子"},
+    {"abbr": "LO", "answer": "愛"},
+    {"abbr": "LP", "answer": "筆電"},
+    {"abbr": "LQ", "answer": "液體"},
+    {"abbr": "LR", "answer": "雷射"},
+    {"abbr": "LS", "answer": "失敗"},
+    {"abbr": "LT", "answer": "光線"},
+    {"abbr": "LU", "answer": "午餐"},
+    {"abbr": "LV", "answer": "LV 名牌包"},
+    {"abbr": "LW", "answer": "低"},
+    {"abbr": "LX", "answer": "凌志車"},
     {"abbr": "NA", "answer": "名字"},
     {"abbr": "NB", "answer": "美國職籃"},
     {"abbr": "ND", "answer": "麵條"},
@@ -243,4 +263,4 @@ QUESTION_BANK = (
     {"abbr": "PX", "answer": "像素"},
 )
 
-AVAILABLE_LETTERS = ["A", "B", "D", "E", "F", "G", "H", "I", "K", "N", "O", "P"]
+AVAILABLE_LETTERS = ["A", "B", "D", "E", "F", "G", "H", "I", "K","L", "N", "O", "P"]
