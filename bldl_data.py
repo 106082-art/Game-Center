@@ -269,7 +269,7 @@ QUESTION_BANK = (
     {"abbr": "QG", "answer": "沼澤"},
     {"abbr": "QH", "answer": "Q版"},
     {"abbr": "QI", "answer": "奇藝"},
-    {"abbr": "QK", "answer": "快速"},
+    {"abbr": "QK", "answer": "秒殺"},
     {"abbr": "QL", "answer": "品質"},
     {"abbr": "QN", "answer": "問題"},
     {"abbr": "QO", "answer": "配額"},
