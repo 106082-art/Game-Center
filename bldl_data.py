@@ -327,7 +327,7 @@ QUESTION_BANK = (
     {"abbr": "TE", "answer": "茶"},
     {"abbr": "TF", "answer": "厲害"},
     {"abbr": "TG", "answer": "標註"},
-    {"abbr": "TH", "answer": "社群平台"},
+    {"abbr": "TH", "answer": "脆"},
     {"abbr": "TI", "answer": "票"},
     {"abbr": "TK", "answer": "坦克"},
     {"abbr": "TL", "answer": "時間軸"},
