@@ -332,7 +332,7 @@ QUESTION_BANK = (
     {"abbr": "TK", "answer": "坦克"},
     {"abbr": "TL", "answer": "時間軸"},
     {"abbr": "TN", "answer": "今晚"},
-    {"abbr": "TO", "answer": "最頂"},
+    {"abbr": "TO", "answer": "吐司"},
     {"abbr": "TP", "answer": "傳送"},
     {"abbr": "TQ", "answer": "謝謝"},
     {"abbr": "TR", "answer": "火車"},
