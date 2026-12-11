@@ -287,7 +287,7 @@ QUESTION_BANK = (
     {"abbr": "RE", "answer": "紅色"},
     {"abbr": "RF", "answer": "步槍"},
     {"abbr": "RG", "answer": "電競槍"},
-    {"abbr": "RH", "answer": "RH血型"},
+    {"abbr": "RH", "answer": "血型"},
     {"abbr": "RI", "answer": "米飯"},
     {"abbr": "RK", "answer": "城堡"},
     {"abbr": "RL", "answer": "真實"},
