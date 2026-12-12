@@ -341,6 +341,26 @@ QUESTION_BANK = (
     {"abbr": "TV", "answer": "電視"},
     {"abbr": "TW", "answer": "台灣"},
     {"abbr": "TX", "answer": "計程車"},
+    {"abbr": "UA", "answer": "代理"},
+    {"abbr": "UB", "answer": "外送"},
+    {"abbr": "UD", "answer": "烏龍麵"},
+    {"abbr": "UE", "answer": "藍牙耳機"},
+    {"abbr": "UF", "answer": "飛碟"},
+    {"abbr": "UG", "answer": "醜陋的"},
+    {"abbr": "UH", "answer": "呃"},
+    {"abbr": "UI", "answer": "介面"},
+    {"abbr": "UK", "answer": "烏克麗麗"},
+    {"abbr": "UL", "answer": "大招"},
+    {"abbr": "UN", "answer": "獨角獸"},
+    {"abbr": "UO", "answer": "優諾牌"},
+    {"abbr": "UP", "answer": "向上"},
+    {"abbr": "UQ", "answer": "獨特的"},
+    {"abbr": "UR", "answer": "衝動"},
+    {"abbr": "US", "answer": "美國"},
+    {"abbr": "UT", "answer": "烏托邦"},
+    {"abbr": "UV", "answer": "紫外線"},
+    {"abbr": "UW", "answer": "水下"},
+    {"abbr": "UX", "answer": "體驗"},
 )
 
-AVAILABLE_LETTERS = ["A", "B", "D", "E", "F", "G", "H", "I", "K","L", "N", "O", "P","Q","R","S","T"]
+AVAILABLE_LETTERS = ["A", "B", "D", "E", "F", "G", "H", "I", "K","L", "N", "O", "P","Q","R","S","T","U"]
